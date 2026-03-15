@@ -1,0 +1,47 @@
+# Context Memory Simulator Configuration
+# 模型配置
+
+model:
+  name: "mistralai/Mistral-7B-v0.1"
+  max_context: 8192
+  device: "auto"  # "auto", "cpu", "cuda", or "mps"
+
+# 上下文配置
+context:
+  default_max_positions: 2048
+  position_encoding: "absolute"  # "absolute" or "relative"
+
+# 衰减函数默认参数
+decay:
+  default: "linear"
+  params:
+    linear:
+      max_position: 2048
+    exponential:
+      lambda_rate: 0.01
+    sigmoid:
+      k: 0.1
+      t0: 1024
+    inverse:
+      c: 100
+
+# 评估配置
+evaluation:
+  llm_judge: "microsoft/Phi-2"  # 可选，用于辅助评分
+  metrics:
+    - instruction_following
+    - context_consistency
+    - information_retention
+
+# 实验配置
+experiment:
+  output_dir: "data/raw"
+  processed_dir: "data/processed"
+  batch_size: 1
+  num_samples: 10
+
+# 日志配置
+logging:
+  level: "INFO"
+  file: "logs/simulator.log"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"

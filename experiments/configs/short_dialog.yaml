@@ -1,0 +1,31 @@
+# Short Dialog Test Configuration
+# 短对话测试
+
+model:
+  name: "microsoft/Phi-2"
+  max_context: 8192
+
+context:
+  max_positions: 512
+
+decay:
+  default: "linear"
+  params:
+    linear:
+      max_position: 256
+    exponential:
+      lambda_rate: 0.05
+
+experiment:
+  output_dir: "data/raw"
+  batch_size: 1
+  num_samples: 5
+
+test_scenarios:
+  - name: "short_instruction"
+    prompt: "请按以下步骤执行：1. 分析文本 2. 提取关键信息 3. 输出摘要"
+    expected_steps: 3
+
+  - name: "short_qa"
+    prompt: "问题：什么是机器学习？回答：机器学习是让计算机自动学习的技术。"
+    expected_answer_length: 50

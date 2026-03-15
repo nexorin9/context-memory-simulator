@@ -1,0 +1,31 @@
+# Long Context Test Configuration
+# 长上下文测试
+
+model:
+  name: "microsoft/Phi-2"
+  max_context: 8192
+
+context:
+  max_positions: 2048
+
+decay:
+  default: "linear"
+  params:
+    linear:
+      max_position: 2048
+    exponential:
+      lambda_rate: 0.01
+
+experiment:
+  output_dir: "data/raw"
+  batch_size: 1
+  num_samples: 10
+
+test_scenarios:
+  - name: "long_context_analysis"
+    prompt: "这是一段长文本，用于测试模型在长上下文场景下的记忆衰减效应。文本内容包括多个主题和指令..."
+    expected_context_length: 1000
+
+  - name: "multi_instruction"
+    prompt: "请按顺序执行以下10个指令：1. 分析... 2. 提取... 3. 总结... 4. 检查... 5. 格式化..."
+    expected_instructions: 10

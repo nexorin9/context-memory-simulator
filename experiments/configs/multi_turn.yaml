@@ -1,0 +1,34 @@
+# Multi-turn Dialogue Configuration
+# 多轮对话测试
+
+model:
+  name: "microsoft/Phi-2"
+  max_context: 8192
+
+context:
+  max_positions: 4096
+
+decay:
+  default: "linear"
+  params:
+    linear:
+      max_position: 4096
+    exponential:
+      lambda_rate: 0.005
+
+experiment:
+  output_dir: "data/raw"
+  batch_size: 1
+  num_samples: 20
+  max_turns: 20
+
+test_scenarios:
+  - name: "multi_turn_context"
+    initial_prompt: "你是一个智能助手。"
+    turns: 10
+    expected_consistency: true
+
+  - name: "multi_turn_instructions"
+    initial_prompt: "请记住我后面会提出的问题，并按照以下规则回答：1. 简洁 2. 准确"
+    turns: 15
+    expected_instruction_following: true

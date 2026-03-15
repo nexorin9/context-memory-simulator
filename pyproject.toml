@@ -1,0 +1,44 @@
+[project]
+name = "context-memory-simulator"
+version = "0.1.0"
+description = "LLM 上下文窗口的记忆衰减模拟器 - 探索不同记忆策略对对话质量的影响"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    {name = "Agent", email = "agent@example.com"},
+]
+license = {text = "MIT"}
+keywords = ["llm", "attention", "memory", "decay", "simulation"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "torch>=2.0.0",
+    "transformers>=4.37.0",
+    "streamlit>=1.30.0",
+    "pandas>=2.0.0",
+    "plotly>=5.18.0",
+    "numpy>=1.24.0",
+    "pyyaml>=6.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/your-username/context-memory-simulator"
+Documentation = "https://github.com/your-username/context-memory-simulator#readme"
+Repository = "https://github.com/your-username/context-memory-simulator"
+Issues = "https://github.com/your-username/context-memory-simulator/issues"
+
+[project.scripts]
+context-memory-simulator = "experiments.cli:main"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
